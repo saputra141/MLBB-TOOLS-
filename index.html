@@ -1,10 +1,65 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d2a"><meta name="description" content="MLBB SUPER TOOLS"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><title>MLBB SUPER TOOLS</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="brand">♛ <b>MLBB <span>SUPER TOOLS</span></b></div><button id="install" class="hide">＋ Install App</button></header>
-<section class="hero"><small>SEASON • RANKED COMPANION</small><h1>Push Rank Lebih Mudah,<br><span>Menang Lebih Cerdas.</span></h1><p>Toolkit strategi MLBB untuk keputusan pick, build, rotasi, dan evaluasi.</p><button data-tool="draft">Mulai Draft ↗</button> <button class="alt" data-tool="counter">Cari Counter</button><div class="rank">♛ <b>MYTHIC</b><small>PLAY SMART</small></div></section>
-<div class="stats"><div>⚡<small>Mode</small><b>Ranked</b></div><div>✦<small>Fokus</small><b>Strategi</b></div><div>🔥<small>Target</small><b>Win Streak</b></div></div>
-<nav><button class="active" data-page="home">⌂ Beranda</button><button data-page="tools">▦ Tools</button><button data-page="stats">▥ Statistik</button><button data-page="settings">⚙ Pengaturan</button></nav>
-<main><section id="home" class="page active"><h2>Tools Pilihan <small>● ONLINE</small></h2><div class="grid" id="homegrid"></div><div class="columns"><article><h3>💡 Strategi Terbaik</h3><p>✓ Pahami meta dan counter hero<br>✓ Rotasi tepat waktu & rebut objektif<br>✓ Komunikasi tim yang baik<br>✓ Main fokus dan tenang</p></article><article class="promo"><h2>Push Rank Sekarang!</h2><p>Raih rank lebih tinggi dengan strategi terbaik.</p><button data-tool="coach">Buka Rank Coach ↗</button></article></div></section>
-<section id="tools" class="page"><h2>Semua Tools</h2><div class="grid" id="allgrid"></div></section>
-<section id="stats" class="page"><h2>Win Rate Analyzer</h2><article><label>Total pertandingan<input id="matches" type="number" value="100" min="0"></label><label>Jumlah menang<input id="wins" type="number" value="58" min="0"></label><button id="calc">Hitung Win Rate</button><h1 id="wr">58.0%</h1><p id="wrnote">Win rate dari data yang kamu masukkan.</p><button class="alt" id="save">Simpan hasil</button><div id="history"></div></article></section>
-<section id="settings" class="page"><h2>Pengaturan</h2><article><label>Nama pemain<input id="name" placeholder="Nickname"></label><label>Rank<select id="rank"><option>Warrior</option><option>Elite</option><option>Master</option><option>Grandmaster</option><option>Epic</option><option>Legend</option><option>Mythic</option><option>Mythical Honor</option><option>Mythical Glory</option><option>Mythical Immortal</option></select></label><button id="saveprofile">Simpan profil</button><p id="msg"></p><button class="alt" id="reset">Reset data lokal</button><p>Companion strategi independen, bukan aplikasi resmi Moonton. Tidak membaca game secara langsung dan tidak menjamin kemenangan.</p></article></section></main>
-<div id="modal" class="hide"><article><button id="close" class="x">×</button><small>MLBB SUPER TOOLS</small><h2 id="mtitle"></h2><div id="mbody"></div></article></div><footer>MLBB SUPER TOOLS <span>PLAY SMART • WIN TOGETHER</span></footer><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Counter Build Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .hero-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+                MLBB STRATEGY TOOLS
+            </h1>
+            <p class="text-gray-400 mt-2">Dapatkan rekomendasi build item terbaik berdasarkan komposisi musuh</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Selection Area -->
+            <div class="hero-card p-6 rounded-2xl shadow-xl border border-gray-700">
+                <h2 class="text-xl font-bold mb-4 border-b border-gray-600 pb-2 text-blue-300">Konfigurasi Match</h2>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-1">Hero Anda:</label>
+                    <select id="myHero" class="w-full p-2 bg-gray-700 text-white rounded border border-gray-600 focus:border-blue-500 outline-none">
+                        <option value="">Pilih Hero</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-1">Tim Musuh (5 Hero):</label>
+                    <div id="enemySelection">
+                        <!-- JS akan mengisi di sini -->
+                    </div>
+                </div>
+
+                <button onclick="generateBuild()" class="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-500 hover:to-blue-700 p-3 rounded-lg font-bold transition duration-200">
+                    ANALISIS & REKOMENDASI BUILD
+                </button>
+            </div>
+
+            <!-- Result Area -->
+            <div class="hero-card p-6 rounded-2xl shadow-xl border border-gray-700">
+                <h2 class="text-xl font-bold mb-4 border-b border-gray-600 pb-2 text-emerald-300">Rekomendasi Build</h2>
+                <div id="buildResult" class="grid grid-cols-2 gap-3">
+                    <div class="col-span-2 text-center py-20 text-gray-500 italic">
+                        Hasil analisis akan muncul di sini...
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-gray-800 rounded-lg text-xs text-gray-400">
+                    <strong>Catatan:</strong> Build ini bersifat dinamis. Prioritaskan item defense jika Anda tertekan (lose lane) atau item damage jika tim Anda mendominasi.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
