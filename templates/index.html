@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB TOOLS - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0f172a; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card { background-color: #1e293b; border: 1px solid #334155; color: white; }
+        .btn-primary { background-color: #3b82f6; border: none; }
+        .result-box { display: none; margin-top: 20px; padding: 15px; border-radius: 8px; background: #064e3b; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">MLBB TOOLS PRO</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            <!-- Winrate Calculator -->
+            <div class="col-md-6 mb-4">
+                <div class="card p-4 shadow">
+                    <h3>Winrate Calculator</h3>
+                    <p class="text-secondary">Hitung berapa win beruntun untuk mencapai WR target.</p>
+                    <div class="mb-3">
+                        <label>Total Match Saat Ini</label>
+                        <input type="number" id="t_match" class="form-control" placeholder="Contoh: 1250">
+                    </div>
+                    <div class="mb-3">
+                        <label>Winrate Saat Ini (%)</label>
+                        <input type="number" step="0.1" id="t_wr" class="form-control" placeholder="Contoh: 52.5">
+                    </div>
+                    <div class="mb-3">
+                        <label>Target Winrate (%)</label>
+                        <input type="number" step="0.1" id="target_wr" class="form-control" placeholder="Contoh: 60">
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="calculateWR()">Hitung</button>
+
+                    <div id="wr_result" class="result-box">
+                        <p id="wr_text"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero List -->
+            <div class="col-md-6">
+                <div class="card p-4 shadow">
+                    <h3>Hero Database</h3>
+                    <ul id="hero_list" class="list-group list-group-flush">
+                        <!-- Loaded via JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function calculateWR() {
+            const data = {
+                total_match: document.getElementById('t_match').value,
+                total_wr: document.getElementById('t_wr').value,
+                target_wr: document.getElementById('target_wr').value
+            };
+
+            const response = await fetch('/api/calculate-wr', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            const resBox = document.getElementById('wr_result');
+            const resText = document.getElementById('wr_text');
+
+            if (result.status === "success") {
+                resBox.style.display = 'block';
+                resBox.style.backgroundColor = '#064e3b';
+                resText.innerHTML = `Anda membutuhkan <strong>${result.needed_win}</strong> win beruntun tanpa kalah untuk mencapai WR ${data.target_wr}%.<br>Total match Anda nantinya adalah ${result.total_match_future}.`;
+            } else {
+                resBox.style.display = 'block';
+                resBox.style.backgroundColor = '#7f1d1d';
+                resText.innerText = result.message;
+            }
+        }
+
+        async function loadHeroes() {
+            const response = await fetch('/api/heroes');
+            const heroes = await response.json();
+            const list = document.getElementById('hero_list');
+            list.innerHTML = heroes.map(h => `
+                <li class="list-group-item bg-transparent text-white border-secondary">
+                    ${h.name} <span class="badge bg-secondary float-end">${h.role}</span>
+                </li>
+            `).join('');
+        }
+
+        loadHeroes();
+    </script>
+</body>
+</html>
