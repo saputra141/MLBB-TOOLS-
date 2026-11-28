@@ -1,10 +1,164 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d2a"><meta name="description" content="MLBB SUPER TOOLS"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><title>MLBB SUPER TOOLS</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="brand">♛ <b>MLBB <span>SUPER TOOLS</span></b></div><button id="install" class="hide">＋ Install App</button></header>
-<section class="hero"><small>SEASON • RANKED COMPANION</small><h1>Push Rank Lebih Mudah,<br><span>Menang Lebih Cerdas.</span></h1><p>Toolkit strategi MLBB untuk keputusan pick, build, rotasi, dan evaluasi.</p><button data-tool="draft">Mulai Draft ↗</button> <button class="alt" data-tool="counter">Cari Counter</button><div class="rank">♛ <b>MYTHIC</b><small>PLAY SMART</small></div></section>
-<div class="stats"><div>⚡<small>Mode</small><b>Ranked</b></div><div>✦<small>Fokus</small><b>Strategi</b></div><div>🔥<small>Target</small><b>Win Streak</b></div></div>
-<nav><button class="active" data-page="home">⌂ Beranda</button><button data-page="tools">▦ Tools</button><button data-page="stats">▥ Statistik</button><button data-page="settings">⚙ Pengaturan</button></nav>
-<main><section id="home" class="page active"><h2>Tools Pilihan <small>● ONLINE</small></h2><div class="grid" id="homegrid"></div><div class="columns"><article><h3>💡 Strategi Terbaik</h3><p>✓ Pahami meta dan counter hero<br>✓ Rotasi tepat waktu & rebut objektif<br>✓ Komunikasi tim yang baik<br>✓ Main fokus dan tenang</p></article><article class="promo"><h2>Push Rank Sekarang!</h2><p>Raih rank lebih tinggi dengan strategi terbaik.</p><button data-tool="coach">Buka Rank Coach ↗</button></article></div></section>
-<section id="tools" class="page"><h2>Semua Tools</h2><div class="grid" id="allgrid"></div></section>
-<section id="stats" class="page"><h2>Win Rate Analyzer</h2><article><label>Total pertandingan<input id="matches" type="number" value="100" min="0"></label><label>Jumlah menang<input id="wins" type="number" value="58" min="0"></label><button id="calc">Hitung Win Rate</button><h1 id="wr">58.0%</h1><p id="wrnote">Win rate dari data yang kamu masukkan.</p><button class="alt" id="save">Simpan hasil</button><div id="history"></div></article></section>
-<section id="settings" class="page"><h2>Pengaturan</h2><article><label>Nama pemain<input id="name" placeholder="Nickname"></label><label>Rank<select id="rank"><option>Warrior</option><option>Elite</option><option>Master</option><option>Grandmaster</option><option>Epic</option><option>Legend</option><option>Mythic</option><option>Mythical Honor</option><option>Mythical Glory</option><option>Mythical Immortal</option></select></label><button id="saveprofile">Simpan profil</button><p id="msg"></p><button class="alt" id="reset">Reset data lokal</button><p>Companion strategi independen, bukan aplikasi resmi Moonton. Tidak membaca game secara langsung dan tidak menjamin kemenangan.</p></article></section></main>
-<div id="modal" class="hide"><article><button id="close" class="x">×</button><small>MLBB SUPER TOOLS</small><h2 id="mtitle"></h2><div id="mbody"></div></article></div><footer>MLBB SUPER TOOLS <span>PLAY SMART • WIN TOGETHER</span></footer><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB TOOLS - Premium Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(147, 51, 234, 0.15) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+        .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        .glow-text {
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i data-lucide="swords" class="text-white w-8 h-8"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold font-rajdhani tracking-wider glow-text uppercase">MLBB TOOLS</h1>
+                    <p class="text-slate-400 text-sm">Advanced Mobile Legends Utility</p>
+                </div>
+            </div>
+            <nav class="flex gap-2">
+                <div class="glass px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 border-green-500/30 border">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    SERVER ONLINE
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Dashboard -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Tool 1: ID Checker -->
+            <div class="glass p-6 rounded-2xl card-hover transition-all duration-300">
+                <div class="bg-blue-500/20 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+                    <i data-lucide="search" class="text-blue-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Check ID/Server</h3>
+                <p class="text-slate-400 text-sm mb-6">Cek keaslian akun dan nickname berdasarkan ID & Zone ID.</p>
+                <div class="space-y-3">
+                    <input type="text" placeholder="User ID" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-colors">
+                    <input type="text" placeholder="Zone ID" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 transition-colors">
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg transition-all active:scale-95 shadow-lg shadow-blue-900/20">
+                        Check Akun
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tool 2: Diamond Calculator -->
+            <div class="glass p-6 rounded-2xl card-hover transition-all duration-300">
+                <div class="bg-purple-500/20 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+                    <i data-lucide="calculator" class="text-purple-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Diamond Calc</h3>
+                <p class="text-slate-400 text-sm mb-6">Hitung estimasi diamond untuk event atau skin tertentu.</p>
+                <div class="space-y-3">
+                    <select class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-purple-500 appearance-none">
+                        <option>Collector Skin</option>
+                        <option>Legend Skin</option>
+                        <option>Starlight Pass</option>
+                    </select>
+                    <div class="p-4 bg-slate-900/40 rounded-lg border border-slate-800">
+                        <div class="flex justify-between text-sm">
+                            <span>Estimasi:</span>
+                            <span class="text-purple-400 font-bold">~ 4000-5000 DM</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded-lg transition-all active:scale-95 shadow-lg shadow-purple-900/20">
+                        Hitung
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tool 3: Rank Statistics -->
+            <div class="glass p-6 rounded-2xl card-hover transition-all duration-300">
+                <div class="bg-amber-500/20 w-12 h-12 rounded-xl flex items-center justify-center mb-4">
+                    <i data-lucide="trending-up" class="text-amber-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Winrate Tool</h3>
+                <p class="text-slate-400 text-sm mb-6">Hitung jumlah match yang dibutuhkan untuk target WR.</p>
+                <div class="space-y-3">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" placeholder="Total Match" class="bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-amber-500">
+                        <input type="text" placeholder="Current WR" class="bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-amber-500">
+                    </div>
+                    <input type="text" placeholder="Target WR (%)" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-amber-500">
+                    <button class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 rounded-lg transition-all active:scale-95 shadow-lg shadow-amber-900/20">
+                        Analyze WR
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Result Section -->
+        <div class="mt-8 glass p-6 rounded-2xl border-dashed border-2 border-slate-700">
+            <div class="flex items-center gap-2 mb-4 text-slate-400">
+                <i data-lucide="terminal" class="w-5 h-5"></i>
+                <span class="text-sm font-mono">Output Terminal</span>
+            </div>
+            <div class="bg-black/40 rounded-lg p-4 font-mono text-sm min-h-[100px] text-green-400">
+                > System ready... <br>
+                > Waiting for user input...
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-slate-500 text-sm">
+            <p>© 2023 MLBB-TOOLS Dashboard. Developed by Saputra141.</p>
+            <div class="flex justify-center gap-4 mt-2">
+                <a href="#" class="hover:text-blue-400 transition-colors">GitHub</a>
+                <a href="#" class="hover:text-blue-400 transition-colors">Documentation</a>
+                <a href="#" class="hover:text-blue-400 transition-colors">Support</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sample interactive logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const terminal = document.querySelector('.font-mono.text-green-400');
+                const action = this.innerText;
+                terminal.innerHTML += `<br>> Executing action: <span class="text-white">${action}</span>...`;
+                terminal.innerHTML += `<br>> Status: <span class="text-blue-400">Processing...</span>`;
+                
+                // Scroll to bottom of terminal
+                const parent = terminal.parentElement;
+                parent.scrollTop = parent.scrollHeight;
+            });
+        });
+    </script>
+</body>
+</html>
